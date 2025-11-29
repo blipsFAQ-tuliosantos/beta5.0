@@ -1,0 +1,157 @@
+/* ================================================= */
+/* TELA DE SELEÇÃO DE SETOR (CARDS) */
+/* (Estilos Isolados com o prefixo #sector-selection-screen) */
+/* ================================================= */
+
+/* Garante que o container da tela de seleção de setor use a largura correta para os cards */
+#sector-selection-screen .login-container {
+    max-width: 900px;
+    width: 95%;
+    text-align: center; 
+}
+
+#sector-selection-screen .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 15px;
+    max-width: 100%;
+    margin: 20px auto;
+}
+
+#sector-selection-screen .sector-card {
+    padding: 15px 10px; 
+    cursor: pointer;
+    text-align: center;
+    border-radius: 12px;
+    /* Estilo Cyber/Vidro */
+    background-color: rgba(30, 30, 30, 0.8); /* Fundo sutilmente escuro */
+    border: 1px solid var(--border-glass); 
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5); /* Sombra mais profunda */
+    transition: transform 0.3s var(--smooth-bezier), box-shadow 0.3s, background-color 0.3s;
+    min-width: 100px; 
+}
+
+#sector-selection-screen .sector-card:hover {
+    transform: translateY(-8px); /* Efeito "flutuante" exagerado */
+    box-shadow: 0px 12px 25px var(--neon-glow); /* Brilho neon no hover */
+    background-color: rgba(45, 45, 45, 0.9);
+}
+
+/* Estilo quando o card de setor está ativo (selecionado) */
+#sector-selection-screen .sector-card.active-sector {
+    background-color: var(--neon-primary) !important; 
+    color: #000000;
+    font-weight: 700;
+    border: 1px solid #FFC94F;
+    box-shadow: 0px 0px 20px var(--neon-glow) !important; /* Destaque máximo com brilho */
+    transform: scale(1.05) !important; /* Zoom leve para o card ativo */
+}
+
+#sector-selection-screen .sector-card h3 {
+    font-size: 13px; 
+    color: #f0f0f0;
+    margin: 8px 0 0 0;
+    line-height: 1.2;
+}
+
+#sector-selection-screen .sector-card:hover h3 {
+    color: #f0f0f0;
+}
+
+#sector-selection-screen .sector-card .icon {
+    font-size: 28px; 
+}
+
+@media (max-width: 768px) {
+    #sector-selection-screen .sector-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    #sector-selection-screen .login-container {
+        max-width: 400px;
+    }
+}
+
+/* ================================================= */
+/* Botão SAIR (Seleção de Setor) */
+/* ================================================= */
+
+#sector-selection-screen .card-btn.active {
+    margin-top: 32px;
+    padding: 16px 48px;
+    
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    
+    /* Gradiente Premium Amarelo */
+    background: linear-gradient(135deg, var(--neon-primary) 0%, var(--neon-secondary) 100%);
+    backdrop-filter: blur(10px);
+    
+    color: #000000;
+    border: none;
+    border-radius: 50px;
+    
+    /* Sombras Premium */
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(252, 186, 40, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    
+    cursor: pointer;
+    display: inline-block;
+    width: auto;
+    position: relative;
+    overflow: hidden;
+    
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Efeitos Idênticos ao Botão Entrar */
+#sector-selection-screen .card-btn.active::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+#sector-selection-screen .card-btn.active::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    border-radius: 50%;
+}
+
+#sector-selection-screen .card-btn.active:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(252, 186, 40, 0.6),
+        0 0 80px rgba(252, 186, 40, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, var(--neon-secondary) 0%, var(--neon-primary) 100%);
+}
+
+#sector-selection-screen .card-btn.active:active {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(252, 186, 40, 0.5);
+}
+
+#sector-selection-screen .card-btn.active:active::before {
+    width: 300px;
+    height: 300px;
+}

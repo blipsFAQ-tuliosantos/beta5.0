@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Fluxos</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css"> 
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/sectors.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/mobile-menu.css">
+    
+</head>
+<body>
+    
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen">
+        <div class="card login-container">
+            <h2>ACESSO FLUXOS</h2> 
+            
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Usuário (blips)" required>
+                <input type="password" id="password" placeholder="Senha (blips)" required>
+                
+                <p id="login-error" class="error-message"></p>
+                
+                <button type="submit" class="card-btn active">ENTRAR</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- TELA DE SELEÇÃO DE SETOR -->
+    <div id="sector-selection-screen" class="oculto">
+    </div>
+
+    <!-- APLICAÇÃO PRINCIPAL -->
+    <div id="app-container" class="oculto">
+        
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2>FAQ CARREGANDO...</h2> 
+            
+            <div id="menu-area-content">
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="main-content">
+            
+            <!-- SISTEMA DE BUSCA -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="🔍 Buscar no FAQ... (Ctrl + K)"
+                        autocomplete="off"
+                    >
+                    <span class="search-icon-btn">🔍</span>
+                    <button id="search-clear" class="search-clear-btn oculto">✕</button>
+                </div>
+                
+                <!-- RESULTADOS DA BUSCA -->
+                <div id="search-results" class="oculto"></div>
+            </div>
+            
+            <!-- BREADCRUMB (MIGALHAS DE PÃO) -->
+            <div id="breadcrumb" class="oculto"></div>
+            
+            <!-- ÁREA DE CONTEÚDO -->
+            <div id="conteudo">
+                <!-- O conteúdo será carregado aqui dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/loading-breadcrumb.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    
+    <script>
+        // Mostra/oculta botão de limpar busca
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('search-clear');
+        
+        if (searchInput && clearBtn) {
+            searchInput.addEventListener('input', (e) => {
+                if (e.target.value.length > 0) {
+                    clearBtn.classList.remove('oculto');
+                } else {
+                    clearBtn.classList.add('oculto');
+                }
+            });
+        }
+        
+        // Fecha resultados ao clicar fora
+        document.addEventListener('click', (e) => {
+            const searchContainer = document.querySelector('.search-container');
+            const searchResults = document.getElementById('search-results');
+            
+            if (searchContainer && searchResults && !searchContainer.contains(e.target)) {
+                searchResults.classList.add('oculto');
+            }
+        });
+    </script>
+</body>
+</html>

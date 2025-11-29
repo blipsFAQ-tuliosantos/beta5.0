@@ -1,0 +1,478 @@
+/* ================================================= */
+/* MENU HAMBÚRGUER MOBILE - RESPONSIVO PREMIUM */
+/* ================================================= */
+
+/* Botão Hambúrguer */
+.mobile-menu-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+    
+    width: 56px;
+    height: 56px;
+    
+    background: linear-gradient(135deg, var(--neon-primary) 0%, var(--neon-secondary) 100%);
+    backdrop-filter: blur(15px);
+    
+    border: none;
+    border-radius: 50%;
+    
+    display: none; /* Oculto por padrão, aparece no mobile */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    
+    cursor: pointer;
+    
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(252, 186, 40, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    
+    transition: all 0.3s var(--elastic-bezier);
+}
+
+.mobile-menu-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(252, 186, 40, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.mobile-menu-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Linhas do Hambúrguer */
+.hamburger-line {
+    width: 24px;
+    height: 3px;
+    background: #000000;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Animação para "X" quando ativo */
+.mobile-menu-toggle.is-active .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.mobile-menu-toggle.is-active .hamburger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ================================================= */
+/* OVERLAY (FUNDO ESCURO) */
+/* ================================================= */
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    
+    opacity: 0;
+    visibility: hidden;
+    
+    z-index: 99;
+    
+    transition: all 0.4s var(--smooth-bezier);
+}
+
+.sidebar-overlay.overlay-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================================================= */
+/* SIDEBAR MOBILE */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    
+    /* Mostra o botão hambúrguer */
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+    
+    /* Sidebar escondida por padrão no mobile */
+    #app-container .sidebar.sidebar-mobile {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 85%;
+        max-width: 320px;
+        
+        transform: translateX(-100%);
+        
+        z-index: 100;
+        
+        box-shadow: none;
+        
+        transition: transform 0.4s var(--elastic-bezier);
+    }
+    
+    /* Sidebar aberta */
+    #app-container .sidebar.sidebar-open {
+        transform: translateX(0);
+        box-shadow: 
+            10px 0 50px rgba(0, 0, 0, 0.6),
+            0 0 100px rgba(252, 186, 40, 0.2);
+    }
+    
+    /* Conteúdo principal ocupa toda a largura */
+    #app-container .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 100px 20px 40px !important;
+    }
+    
+    /* Previne scroll do body quando menu está aberto */
+    body.sidebar-is-open {
+        overflow: hidden;
+    }
+    
+    /* Ajustes na busca mobile */
+    .search-container {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    #search-input {
+        padding: 14px 44px;
+        font-size: 14px;
+    }
+    
+    /* Breadcrumb mais compacto */
+    .breadcrumb-wrapper {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+    
+    .breadcrumb-item {
+        font-size: 12px;
+    }
+    
+    .breadcrumb-separator {
+        font-size: 14px;
+    }
+    
+    /* Cards mais compactos */
+    .card {
+        padding: 20px 18px;
+        border-radius: 16px;
+        margin: 16px 0;
+    }
+    
+    .card-mini {
+        padding: 16px 18px;
+    }
+    
+    .card-time {
+        padding: 18px 20px;
+    }
+    
+    /* Títulos menores */
+    #app-container #conteudo h2 {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+    
+    #app-container #conteudo h3 {
+        font-size: 18px;
+    }
+    
+    /* Botões de fluxo em coluna */
+    #app-container .botoes-fluxo {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    #app-container .botoes-fluxo .card-btn {
+        min-width: 100%;
+    }
+    
+    /* Hierarquia com menos padding */
+    #app-container .nivel {
+        margin-left: 16px;
+        padding-left: 12px;
+    }
+    
+    /* Menu items da sidebar mais legíveis */
+    #app-container .menu-item {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+    
+    #app-container .sidebar h2 {
+        font-size: 12px;
+        margin-bottom: 32px;
+    }
+}
+
+/* ================================================= */
+/* TABLETS (768px - 1024px) */
+/* ================================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    
+    /* Sidebar um pouco menor */
+    #app-container .sidebar {
+        width: 240px;
+    }
+    
+    #app-container .main-content {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+        padding: 48px 40px;
+    }
+    
+    .search-container {
+        max-width: 100%;
+    }
+}
+
+/* ================================================= */
+/* MOBILE PEQUENO (< 480px) */
+/* ================================================= */
+
+@media (max-width: 480px) {
+    
+    /* Botão hambúrguer menor */
+    .mobile-menu-toggle {
+        width: 50px;
+        height: 50px;
+        top: 16px;
+        left: 16px;
+    }
+    
+    .hamburger-line {
+        width: 20px;
+        height: 2.5px;
+    }
+    
+    /* Sidebar ocupa 90% da tela */
+    #app-container .sidebar.sidebar-mobile {
+        width: 90%;
+        max-width: 280px;
+    }
+    
+    /* Conteúdo ainda mais compacto */
+    #app-container .main-content {
+        padding: 90px 16px 32px !important;
+    }
+    
+    /* Busca compacta */
+    #search-input {
+        padding: 12px 40px;
+        font-size: 13px;
+    }
+    
+    .search-icon-btn {
+        font-size: 16px;
+        left: 14px;
+    }
+    
+    .search-clear-btn {
+        right: 14px;
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
+    
+    /* Títulos menores */
+    #app-container #conteudo h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    
+    #app-container #conteudo h3 {
+        font-size: 16px;
+    }
+    
+    /* Cards super compactos */
+    .card {
+        padding: 16px;
+        margin: 12px 0;
+    }
+    
+    .card-mini {
+        padding: 14px 16px;
+    }
+    
+    .card-time {
+        padding: 16px 18px;
+    }
+    
+    /* Botões mais compactos */
+    .card-btn {
+        padding: 12px 18px;
+        font-size: 14px;
+        min-height: 44px;
+    }
+    
+    .card-btn.sub {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+    
+    /* Breadcrumb bem pequeno */
+    .breadcrumb-wrapper {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+    
+    .breadcrumb-item {
+        font-size: 11px;
+    }
+    
+    .breadcrumb-separator {
+        font-size: 12px;
+        margin: 0 2px;
+    }
+    
+    /* Resultados de busca menores */
+    .search-result-item {
+        padding: 12px 16px;
+    }
+    
+    .search-result-item .search-icon {
+        font-size: 20px;
+    }
+    
+    .search-result-item .search-info strong {
+        font-size: 13px;
+    }
+    
+    .search-result-item .search-info small {
+        font-size: 11px;
+    }
+    
+    /* Flow arrow menor */
+    #app-container .flow-arrow p {
+        font-size: 24px;
+    }
+}
+
+/* ================================================= */
+/* AJUSTES DE TIPOGRAFIA MOBILE */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    
+    body {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    
+    p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+    
+    ul, ol {
+        padding-left: 20px;
+    }
+    
+    li {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 8px;
+    }
+    
+    /* Links mais legíveis */
+    .contato-rapido {
+        font-size: 14px;
+        display: inline-block;
+        padding: 4px 0;
+    }
+    
+    /* Cards de alerta mais compactos */
+    .card-alerta-erro,
+    .card-alerta-sucesso,
+    .card-alerta-aviso {
+        padding: 16px 18px !important;
+    }
+    
+    .card-alerta-erro h3,
+    .card-alerta-sucesso h3,
+    .card-alerta-aviso h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+}
+
+/* ================================================= */
+/* LANDSCAPE MOBILE (DEITADO) */
+/* ================================================= */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    
+    #app-container .main-content {
+        padding: 80px 20px 32px !important;
+    }
+    
+    .mobile-menu-toggle {
+        top: 12px;
+        left: 12px;
+    }
+    
+    #app-container .sidebar.sidebar-mobile {
+        width: 70%;
+        max-width: 300px;
+    }
+}
+
+/* ================================================= */
+/* ACESSIBILIDADE */
+/* ================================================= */
+
+/* Foco visível no botão hambúrguer */
+.mobile-menu-toggle:focus {
+    outline: 3px solid rgba(252, 186, 40, 0.5);
+    outline-offset: 4px;
+}
+
+/* Remove outline no mouse, mantém no teclado */
+.mobile-menu-toggle:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.mobile-menu-toggle:focus-visible {
+    outline: 3px solid rgba(252, 186, 40, 0.5);
+    outline-offset: 4px;
+}
+
+/* Melhora contraste em modo alto contraste */
+@media (prefers-contrast: high) {
+    .mobile-menu-toggle {
+        border: 2px solid #000;
+    }
+    
+    .hamburger-line {
+        background: #000;
+    }
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu-toggle,
+    .sidebar-overlay,
+    #app-container .sidebar.sidebar-mobile,
+    .hamburger-line {
+        transition: none;
+    }
+}
